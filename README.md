@@ -274,7 +274,7 @@ RK3588 真机已从正式入口验证 9 个卡带平台的样本，以及 NeoGeo
 
 **Android 0.2.7 已合入主分支。** 在 RK3588 上，PS1、NDS、Dreamcast、Saturn 和 Dolphin / GameCube 的样本均已通过正式入口启动，并验证了短时游玩和输入。N64 的当前 RetroArch 核心未通过样本验证。GameCube 从后台返回时可能先显示 Dolphin 列表，需按系统返回继续。独立 Mupen64Plus AE、Azahar、ARMSX2 的测试结果见同一份记录。[0.2.7 逐款验收记录](docs/android.md#027-rk3588-验收进度)
 
-The native Android client browses your library, manages verified downloads and launches separately installed emulators. PSP supports manual cloud-save conflict resolution. The 0.2.7 development branch has scoped RK3588 gameplay checks for PS1, DS, Dreamcast, Saturn and GameCube; the current RetroArch N64 route has not passed. Emulator installation or a successful file check alone does not imply game compatibility.
+The native Android client browses your library, manages verified downloads and launches separately installed emulators. PSP supports manual cloud-save conflict resolution. Android 0.2.7 is now on `main`. On RK3588, testers launched and played one game each for PS1, DS, Dreamcast, Saturn and GameCube. Neither N64 sample passed with the current RetroArch core. Emulator installation or a successful file check alone does not imply game compatibility. [RK3588 test results](docs/android.md#027-rk3588-验收进度)
 
 ## 文档与开发
 

@@ -1,5 +1,9 @@
 /* Interface translations only. Game metadata and server diagnostics retain their original text. */
 window.RetroI18n.add('en', {
+  "让 Agent 玩一局": "Let an Agent play",
+  "Agent 接入指南": "Connect an Agent",
+  "本机 MCP 地址": "MCP endpoint for this server",
+  "启用 MCP 服务后，Agent 可以用专属档案看云游戏画面、操作手柄。只读凭证可用于观战。": "With MCP enabled, an Agent can use its own profile to see a cloud game and use the controller. A read-only credential lets it watch.",
   "取消": "Cancel",
   "下载说明": "About downloads",
   "保存位置说明": "About save locations",

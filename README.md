@@ -1,12 +1,24 @@
 # RetroOne · 私人游戏馆
 
-**把多年收藏放进一个网页，和家人接着玩。**
+**把多年收藏放进一个网页。家人拿手柄玩，Agent 也能看着游戏画面玩。**
 
 RetroOne 是面向家庭局域网的怀旧游戏库。它读取你自己的 ROM 目录，将平台分类、搜索、收藏、玩家档案和游戏启动放在同一个入口里：小型游戏可以在浏览器模拟，大型游戏由家中的服务器运行，再把画面与声音传到浏览器。
 
 界面采用主机式导航，打开即支持键盘和手柄。底层复用 EmulatorJS、RetroArch、Selkies 等开源项目；运行环境封装为 Docker 镜像，由多个家庭成员实例复用。
 
-**English overview**
+## 让 Agent 玩一局
+
+给 Agent 一个专属玩家档案。它可以搜索你自己的游戏库，启动一款已就绪的云端游戏，看截图、短按手柄，再用新截图确认发生了什么。开启家庭观战后，你也可以在浏览器里看它玩。
+
+> 可以交给 Agent 的第一个任务：“用你的专属玩家找一款可云端启动的 NES 游戏。看清标题画面后短按 Start，用下一张截图告诉我有什么变化，最后结束你启动的这局。”
+
+**Skill** 提供选档案、看图、操作和收尾的步骤。**MCP** 连接到你的 RetroOne 服务，按凭证授予观战或游玩权限。先体验公开页面里的离线示例，再接入自己的游戏馆。
+
+[体验 Agent 玩法](https://zhuzhe1983.github.io/retroOne/?lang=zh) · [读取 Agent Skill](docs/skills/retroone-agent/SKILL.md) · [配置 MCP](docs/mcp.md#连接-agent)
+
+## English overview
+
+An Agent can play from the same library using its own player profile. The Skill guides it through a session. The optional MCP service lets it inspect a screenshot, send a short controller input, and check the next image. A watch-only Agent can observe an authorized cloud session. [Try the offline walkthrough](https://zhuzhe1983.github.io/retroOne/?lang=en) · [Agent Skill](docs/skills/retroone-agent/SKILL.md) · [MCP setup](docs/mcp.md)
 
 RetroOne is a self-hosted retro gaming hub for families on a home network. Browse your own ROM collection through a console-style web interface with search, favorites, and keyboard or gamepad controls. Supported lightweight games run locally in the browser; other games run on the server and stream to your browser when the required emulator is configured. Each family member has a separate profile, saves, and display preferences, with online activity visible from the home screen.
 

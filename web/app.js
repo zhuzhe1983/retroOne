@@ -75,6 +75,11 @@
   document.body.insertAdjacentHTML('beforeend', `<dialog id="watch-dialog" class="play-dialog watch-dialog" aria-labelledby="watch-title"><div class="play-toolbar"><button class="button button-secondary" id="close-watch" data-i18n="退出观看">${escapeHTML(t('退出观看'))}</button><div class="play-heading"><strong id="watch-title"></strong><span id="watch-note" data-i18n="只读观看 · 你的游戏会继续保留">${escapeHTML(t('只读观看 · 你的游戏会继续保留'))}</span></div><button class="icon-button" id="fullscreen-watch" aria-label="全屏观看" data-i18n-aria-label="全屏观看" title="全屏观看" data-i18n-title="全屏观看"><svg class="icon"><use href="#i-fullscreen"/></svg></button></div><div class="watch-frame-wrap" id="watch-frame-wrap"></div></dialog>`);
 
   function syncLanguagePickers() {
+    for (const link of document.querySelectorAll('[data-agent-guide]')) {
+      const guide = new URL(link.href);
+      guide.searchParams.set('lang', I18n.locale() === 'en' ? 'en' : 'zh');
+      link.href = guide.href;
+    }
     for (const picker of document.querySelectorAll('[data-language-picker]')) {
       picker.value = I18n.getLocale(); picker.disabled = state.interfaceSaving;
       picker.setAttribute('aria-busy', String(state.interfaceSaving));
@@ -811,7 +816,7 @@
     }
   }
   function focusModalAction(dialog, direction) {
-    const buttons = [...dialog.querySelectorAll('button:not(:disabled):not([hidden]), select:not(:disabled):not([hidden])')].filter((button) => button.getClientRects().length);
+    const buttons = [...dialog.querySelectorAll('button:not(:disabled):not([hidden]), select:not(:disabled):not([hidden]), a[href]')].filter((button) => button.getClientRects().length);
     const index = buttons.indexOf(document.activeElement), delta = direction === 'left' || direction === 'up' ? -1 : 1;
     buttons[(index + delta + buttons.length) % buttons.length]?.focus();
   }
@@ -1293,7 +1298,7 @@
     if (!$('profile-confirm').hidden) buttons = [...$('profile-confirm').querySelectorAll('button:not(:disabled)')];
     else if (!$('profile-editor').hidden) buttons = [$('profile-name'), ...$('profile-editor').querySelectorAll('button:not(:disabled)')];
     else {
-      const actions = [...languages, ...$('profile-grid').querySelectorAll('[data-profile-action]:not(:disabled), .profile-error-details summary'), $('close-profiles'), $('retry-profiles')].filter(button => !button.hidden && button.getClientRects().length);
+      const actions = [...languages, $('profile-agent-guide'), ...$('profile-grid').querySelectorAll('[data-profile-action]:not(:disabled), .profile-error-details summary'), $('close-profiles'), $('retry-profiles')].filter(button => !button.hidden && button.getClientRects().length);
       const active = document.activeElement, horizontal = direction === 'left' || direction === 'right';
       if (actions.length) {
         if (!actions.includes(active)) { actions[0].focus(); return; }
@@ -2285,7 +2290,11 @@
     } catch { /* Migration status is optional. */ }
   }
 
-  function showHelp() { $('help-dialog').showModal(); document.body.classList.add('body-modal'); }
+  function showHelp() {
+    $('agent-mcp-endpoint').textContent = new URL('/mcp', location.origin).href;
+    $('help-dialog').showModal();
+    document.body.classList.add('body-modal');
+  }
   function closeHelp() { $('help-dialog').close(); syncModalBody(); }
 
   function focusNeighbor(direction) {
@@ -2379,7 +2388,8 @@
         }
         else if ($('help-dialog').open) {
           if (key === 'back') closeHelp();
-          else if (key === 'accept') $('close-help').click();
+          else if (key === 'accept') activateFocused();
+          else if (key === 'left' || key === 'right') focusModalAction($('help-dialog'), key);
           else if (key === 'up' || key === 'down') $('help-dialog').scrollBy({top: key === 'up' ? -130 : 130, behavior: 'smooth'});
         }
         else if ($('watch-dialog').open) {

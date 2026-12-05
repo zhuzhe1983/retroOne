@@ -254,3 +254,9 @@
 .download-manager-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 12px;position:relative;border:1px solid var(--line);border-radius:12px;background:rgba(163,223,255,.035);color:var(--muted);font:inherit;font-size:12px;cursor:pointer;flex:none}.download-manager-button>.icon{width:20px;height:20px;flex:none}.download-manager-button:hover,.download-manager-button[data-status=active]{border-color:rgba(163,223,255,.45);color:var(--accent)}.download-manager-button[data-status=attention]{color:var(--warning)}.download-manager-count{min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--accent);color:#0b1427;font-size:10px;line-height:18px;text-align:center}@media(max-width:1100px){.topbar-end>.download-manager-button{width:44px;padding:10px;min-height:44px}.download-manager-copy{display:none}.topbar-end .download-manager-count{position:absolute;top:-4px;right:-4px;border:2px solid #102039;height:20px;line-height:16px}.topbar-end>#help-button{display:none}}@media(max-width:650px){.topbar-end{gap:6px}.play-toolbar>#play-downloads{font-size:12px;min-height:48px}}
 
 .download-entry-compatibility{font-size:12px;color:var(--muted);line-height:1.7;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+
+.agent-guide-link { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+#profile-agent-guide { display: inline-block; margin-top: 14px; font-size: 13px; }
+.profile-dialog:is([data-view="edit"], [data-view="confirm"]) #profile-agent-guide { display: none; }
+.agent-resources { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+#agent-mcp-endpoint { overflow-wrap: anywhere; user-select: all; }

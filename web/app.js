@@ -100,7 +100,7 @@
       $('save-profile').textContent = !profile.id ? t('添加成员') : state.profileEditEnter ? t('保存并进入') : t('保存档案');
     } else {
       $('profile-title').textContent = t('今天，谁来玩？');
-      $('profile-description').textContent = t('各自收藏，各自存档。选好玩家，接着上次的冒险。');
+      $('profile-description').textContent = t('选自己的玩家，接着上次的进度。也可以给 Agent 一个专属玩家，让它试玩你的收藏或新作。');
     }
   }
   function renderPendingLaunch() {
@@ -1104,7 +1104,7 @@
     const languagePicker = document.activeElement?.matches('#profile-dialog [data-language-picker]') ? document.activeElement : null;
     state.profileEditing = null; state.pendingProfile = null; state.profileCreateRequestId = null;
     $('profile-title').textContent = t("今天，谁来玩？");
-    $('profile-description').textContent = t("各自收藏，各自存档。选好玩家，接着上次的冒险。");
+    $('profile-description').textContent = t("选自己的玩家，接着上次的进度。也可以给 Agent 一个专属玩家，让它试玩你的收藏或新作。");
     $('profile-dialog').dataset.view = 'choose';
     $('profile-grid').hidden = false; $('profile-editor').hidden = true; $('profile-confirm').hidden = true;
     $('close-profiles').hidden = !state.profile;

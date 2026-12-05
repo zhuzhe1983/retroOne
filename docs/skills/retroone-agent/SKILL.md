@@ -7,7 +7,7 @@ metadata:
 
 # RetroOne Agent
 
-For cloud play or observation, connect to the authorized deployment's Streamable HTTP endpoint `/mcp` with the assigned Bearer token. Discover tools and call `retroone_capabilities` first. If that connection is missing, report it; do not invent results or bypass it with SSH/browser control of the cloud session. Installing this file alone does not configure the connection. Browser-local play is a separate, explicitly chosen workflow described below. Setup and current limitations: [MCP guide](../../mcp.md).
+For cloud play or observation, connect to the authorized deployment's Streamable HTTP endpoint `/mcp` with the assigned Bearer token. Discover tools and call `retroone_capabilities` first. If that connection is missing, report it; do not invent results or bypass it with SSH/browser control of the cloud session. Installing this file alone does not configure the connection. Browser-local play is a separate, explicitly chosen workflow described below. Setup and current limitations: [MCP guide](https://github.com/zhuzhe1983/retroOne/blob/main/docs/mcp.md).
 
 Use the actual discovered schemas. Read tools are `retroone_capabilities`, `retroone_list_games`, `retroone_sessions`, `retroone_watch`, `retroone_observe`, and `retroone_profile_status`. Authorized mutation tools are `retroone_create_profile`, `retroone_launch`, `retroone_claim_control`, `retroone_act`, `retroone_release_control`, and `retroone_stop`. Tool visibility depends on the credential; profile creation requires a separate grant. The deployment must authenticate the caller and grant access to specific profiles, sessions, and actions. A player name or profile ID is not authorization.
 

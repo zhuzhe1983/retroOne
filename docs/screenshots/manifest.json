@@ -126,8 +126,26 @@
       "catalog_count_at_capture": "35,244",
       "platform_count_at_capture": "61",
       "provenance": "Actual browser screenshot of existing library records and cover artwork. Member names anonymized only in the DOM; original titles, covers, counts and ordering preserved. Read-only browsing; presence acknowledged locally without server writes. No game launched or stopped; no ROM, BIOS, firmware, keys or saves requested. PNG copied unchanged from capture. Background catalog scan was active."
+    },
+    {
+      "path": "moon-relay-title.png",
+      "sha256": "691bf52675fe2d75238e44fc2540906188f44c8f114671ad8de7c7dd8f592d0a",
+      "bytes": 7876,
+      "kind": "gameplay-still",
+      "source": "Isolated RetroOne instance running the original examples/moon-relay GBA homebrew in EmulatorJS/mGBA.",
+      "captured_on": "2026-12-05",
+      "provenance": "Cropped to the 861 × 574 game display in the captured 1280 × 720 browser viewport."
+    },
+    {
+      "path": "moon-relay-playthrough.mp4",
+      "sha256": "d9a9c59657f7e4b8b2720af70b51b11aaf4001b810af0f73ee430c2828b1c9a4",
+      "bytes": 1685251,
+      "kind": "gameplay-recording",
+      "source": "Isolated RetroOne instance running the original examples/moon-relay GBA homebrew in EmulatorJS/mGBA.",
+      "captured_on": "2026-12-05",
+      "provenance": "Four real-time browser captures edited in order: selection, Start, energy cell, transmission. 1080 × 720 at 30 fps, 38 seconds. Mandarin synthetic narration at original speed; captions supplied separately."
     }
   ],
-  "source": "mixed: real-library captures and self-rendered fixtures; see each file entry",
+  "source": "Real-library screenshots, isolated UI examples and an original homebrew playthrough. See each entry.",
   "provenance": "See README.md in this directory. Real-library screenshots are explicitly reviewed documentation assets; standalone artwork, game content and private runtime data remain excluded."
 }

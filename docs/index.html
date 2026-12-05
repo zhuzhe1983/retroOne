@@ -3,67 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f3eb">
-  <meta name="description" content="用自己的玩家档案，让 Agent 在 RetroOne 里看游戏画面、操作手柄。体验离线示例，获取 Skill，连接你的 MCP 服务。">
+  <meta name="theme-color" content="#17152b">
+  <meta name="description" content="RetroOne 是给人和 Agent 一起玩的自托管复古游戏系统。带上自己的收藏或自制游戏，看 Agent 试玩原创 GBA 游戏《月面信使》。">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="help" type="text/markdown" title="RetroOne Agent Skill" href="skills/retroone-agent/SKILL.md">
-  <link rel="stylesheet" href="agent-play.css">
-  <script defer src="agent-play.js"></script>
-  <title>RetroOne · Agent Play</title>
+  <link rel="stylesheet" href="agent-play.css?v=moon-relay">
+  <script defer src="agent-play.js?v=moon-relay"></script>
+  <title>RetroOne · Agent-Friendly Retro System</title>
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content">跳至正文</a>
-  <header class="mast wrap">
-    <a class="wordmark" href="./" aria-label="RetroOne"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>retro<span>one</span></a>
-    <nav aria-label="Navigation">
-      <a href="#connect" data-en="Connect">接入指南</a>
-      <a href="https://github.com/zhuzhe1983/retroOne" lang="en">GitHub ↗</a>
-      <a id="language" href="?lang=en" lang="en" hreflang="en">English</a>
-    </nav>
-  </header>
+  <header class="bar"><div class="wrap mast">
+    <a class="brand" href="./" aria-label="RetroOne"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Retro<span>One</span></a>
+    <nav aria-label="Navigation"><a href="#demo" data-en="Watch">看实录</a><a href="#connect" data-en="Set up">三步接入</a><a href="https://github.com/zhuzhe1983/retroOne">GitHub ↗</a><a id="language" href="?lang=en" lang="en" hreflang="en">English</a></nav>
+  </div></header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="kicker" lang="en"><i aria-hidden="true"></i>RetroOne / Agent Play</p>
-        <h1 id="hero-title"><span data-en="Give your Agent">让 Agent</span><span data-en="a controller.">拿起手柄<span class="dot">。</span></span></h1>
-        <p class="intro" data-en="Bring an Agent into your own retro game library. It looks at the screen, presses a button, and checks what changed. You can watch its cloud game from your browser.">在你自己的怀旧游戏库里，Agent 看一眼画面，按一下手柄，再看游戏发生了什么。你可以打开浏览器，看它玩这一局。</p>
-        <div class="actions"><a class="primary" href="#connect"><span data-en="Connect your Agent">接入我的 Agent</span> <span aria-hidden="true">↓</span></a><a class="underlink" href="skills/retroone-agent/SKILL.md" data-en="Read the Skill ↗">读取 Skill ↗</a></div>
+    <div class="arcade"><section class="wrap hero" aria-labelledby="title">
+      <div class="pitch">
+        <p class="eyebrow" lang="en"><i aria-hidden="true"></i>Agent-friendly retro system</p>
+        <h1 id="title"><span data-en="Let an Agent play">让 AI 来玩</span><em data-en="your games.">你家的游戏。</em></h1>
+        <p class="lead" data-en="RetroOne is a self-hosted retro system for people and Agents. Bring a game you grew up with, or the first level of a homebrew you made. Pick up the controller yourself, or hand the Agent a goal and see how it plays.">RetroOne 是一套给人和 Agent 一起玩的自托管复古游戏系统。把小时候收藏的老游戏或自己刚做好的第一关放进游戏库。你可以拿起手柄，也可以给 Agent 一个目标，看它怎么玩。</p>
+        <div class="actions"><a class="start" id="watch" href="#demo"><span aria-hidden="true">▶</span> <span data-en="Watch the playthrough">看一局实录</span></a><a class="subtle" href="#connect" data-en="Set up your system ↓">配置自己的游戏馆 ↓</a></div>
       </div>
-      <figure class="console" id="demo">
-        <figcaption><span class="console-title"><i aria-hidden="true"></i><b data-en="Lunar Beacon">月面信标</b></span><span class="mono" data-en="OFFLINE DEMO">离线交互示例</span></figcaption>
-        <div class="screen"><canvas id="scene" width="384" height="204" role="img" aria-label="月面探测车正停在信标左侧"></canvas></div>
-        <div class="deck"><div><code id="demo-tool">retroone_observe</code><p id="demo-note" aria-live="polite" data-en="Take a look before sending an input.">先看看探测车在哪里。</p></div><button id="advance" type="button" disabled><span id="demo-action" data-en="Observe">观察画面</span> <span aria-hidden="true">→</span></button></div>
-        <noscript><p>启用 JavaScript 可操作本地示例。Enable JavaScript to try the offline demo.</p></noscript>
+      <figure class="cabinet" id="demo">
+        <figcaption><span class="cart"><i aria-hidden="true"></i> <b>MOON RELAY</b></span><span class="format" data-en="GBA / HOMEBREW">GBA / 原创游戏</span></figcaption>
+        <video id="film" preload="metadata" playsinline controls width="1080" height="720" poster="screenshots/moon-relay-title.png" aria-label="月面信使试玩实录" data-en-label="Moon Relay gameplay recording">
+          <source src="screenshots/moon-relay-playthrough.mp4" type="video/mp4">
+          <track kind="captions" src="moon-relay.zh.vtt" srclang="zh-CN" label="简体中文">
+          <track kind="subtitles" src="moon-relay.en.vtt" srclang="en" label="English">
+          <a href="screenshots/moon-relay-playthrough.mp4" data-en="Open the MP4">打开 MP4 实录</a>
+        </video>
+        <div class="film-foot"><span data-en="Browser play · Mandarin narration · CC">浏览器实玩 · 中文解说 · 双语字幕</span><i aria-hidden="true"></i></div>
       </figure>
-    </section>
+    </section></div>
 
-    <section id="connect" class="setup wrap" aria-labelledby="setup-title">
-      <div class="setup-heading">
-        <p class="kicker" lang="en"><i aria-hidden="true"></i>Player setup</p>
-        <h2 id="setup-title" data-en="Connect to your own arcade.">接入自己的游戏馆。</h2>
-        <p data-en="The Skill teaches the Agent how to play. MCP gives it access to the tools you authorize on your server.">Skill 告诉 Agent 怎么玩。MCP 把你授权的游戏工具交给它。</p>
-      </div>
-      <ol class="steps">
-        <li><div><h3 data-en="Prepare a player">准备专属玩家</h3><p data-en="On your own RetroOne server, prepare a game and its cloud runtime. Assign the Agent its own player profile and saves.">在自己的 RetroOne 服务器上准备游戏与对应的云端运行环境，给 Agent 分配专属玩家和存档。</p><a href="https://github.com/zhuzhe1983/retroOne/blob/main/docs/mcp.md" data-en="Server setup ↗">服务端配置 ↗</a></div></li>
-        <li><div><h3 data-en="Connect MCP">连接 MCP</h3><p data-en="In a Streamable HTTP client, enter your server’s /mcp URL. Set the Authorization header to Bearer followed by the assigned token.">在支持 Streamable HTTP 的客户端填写自己服务器的 /mcp 地址，在 Authorization 请求头中填写 Bearer 和分配的令牌。</p><code>https://retro.example.com/mcp</code></div></li>
-        <li><div><h3 data-en="Install the Skill">安装 Agent Skill</h3><p data-en="Save the file to your client’s skills directory. For Codex, use ~/.codex/skills/retroone-agent/SKILL.md. Ask the Agent to call retroone_capabilities first.">把文件放进客户端的技能目录。Codex 可使用 ~/.codex/skills/retroone-agent/SKILL.md。接入后先让 Agent 调用 retroone_capabilities 查看权限。</p><a href="skills/retroone-agent/SKILL.md" download="SKILL.md" data-en="Download SKILL.md ↓">下载 SKILL.md ↓</a></div></li>
+    <section class="wrap walkthrough" aria-labelledby="walk-heading">
+      <div><p class="label" lang="en">PLAY LOG</p><h2 id="walk-heading" data-en="How did the Agent play?">这一局，它怎么玩？</h2>
+      <p class="body" data-en="Orbit AI played Moon Relay in RetroOne’s local browser emulator. Its job was to power a lunar antenna. Jump to a moment to see the on-screen hint, the input and the result.">在 RetroOne 的浏览器模拟器里，Orbit AI 接到了《月面信使》的任务：给月球上的天线供电。点一个片段，对照游戏给的提示、它按的键和画面的变化。</p>
+      <a class="ink-link" href="https://github.com/zhuzhe1983/retroOne/tree/main/examples/moon-relay" data-en="Build this homebrew from source ↗">用源码制作这款游戏 ↗</a></div>
+      <ol class="moments">
+        <li><a href="screenshots/moon-relay-playthrough.mp4#t=9.2" data-seek="9.2"><time>00:09</time><span data-en="Read the title screen and press Start">读标题画面，按 Start 出发</span><b aria-hidden="true">▶</b></a></li>
+        <li><a href="screenshots/moon-relay-playthrough.mp4#t=19.6" data-seek="19.6"><time>00:19</time><span data-en="Spot the energy cell and drive right">发现电池，向右收集</span><b aria-hidden="true">▶</b></a></li>
+        <li><a href="screenshots/moon-relay-playthrough.mp4#t=28.4" data-seek="28.4"><time>00:28</time><span data-en="Park at the antenna and transmit">停在天线旁，按 A 发送信号</span><b aria-hidden="true">▶</b></a></li>
       </ol>
     </section>
 
-    <section class="field wrap" aria-labelledby="task-title">
-      <div class="task">
-        <p class="kicker" lang="en"><i aria-hidden="true"></i>First session</p>
-        <h2 id="task-title" data-en="Give it a first task.">交给它的第一个任务。</h2>
-        <blockquote id="task-text" data-en="Using your own player, find an NES game that is ready for cloud play. Check that your session is free, launch in stream mode, and claim the controller. Look at the title screen, tap Start, and tell me what changed in the next screenshot. Release the controller, stop the session you started, and verify that it ended.">用你的专属玩家找一款可云端运行的 NES 游戏。确认档案空闲后，以 stream 模式启动并取得手柄控制权。看清标题画面，短按 Start，再用下一张截图告诉我有什么变化。最后释放手柄，结束并确认关闭你启动的这局。</blockquote>
-        <button class="copy" id="copy-task" type="button" hidden data-en="Copy task">复制任务</button><span class="copy-status" id="copy-status" role="status"></span>
-      </div>
-      <div class="library">
-        <img src="screenshots/library-recent.png" width="1600" height="1080" loading="lazy" alt="RetroOne 游戏库的最近游玩列表" id="library-img">
-        <h3 data-en="Watch a cloud session">在浏览器里观战</h3>
-        <p data-en="With family viewing enabled, open the player’s activity and choose Watch. An Agent with read-only access can also observe; local browser games stay on the device running them.">开启家庭观战后，点开玩家动态，选择「观看」。持只读凭证的 Agent 也能观察云端会话。浏览器本地运行的游戏画面留在游玩设备上。</p>
-      </div>
-    </section>
+    <section id="connect" class="manual"><div class="wrap">
+      <p class="label" lang="en">PLAYER MANUAL</p><h2 data-en="Set up your own game room.">三步接入自己的游戏馆。</h2>
+      <p class="body setup-note" data-en="To follow the recording, give a browser-capable Agent its own player and use the local emulator. Add MCP in step 2 for cloud play or read-only spectating.">想照着实录玩，用能操作浏览器的 Agent 登录专属玩家，打开支持本机运行的游戏即可。要在云端游玩或只读观战，再按第二步连接 MCP。</p>
+      <ol class="steps">
+        <li><h3 data-en="Build your library">准备游戏库</h3><p data-en="Deploy RetroOne, add your own games in a supported format and scan the library. Start one game to check its runtime. Give the Agent a dedicated player profile.">部署 RetroOne，把支持格式的收藏或自制游戏放入目录并扫描。先启动一款，确认模拟器能运行，再给 Agent 分配专属玩家。</p><a href="https://github.com/zhuzhe1983/retroOne/blob/main/docs/operations.md#首次部署" data-en="Deploy RetroOne ↗">部署 RetroOne ↗</a></li>
+        <li><h3 data-en="Connect MCP for cloud play">云端游玩时连接 MCP</h3><p data-en="Enable the companion service. In a Streamable HTTP client, enter your server’s /mcp endpoint and set the Authorization header to Bearer plus the assigned token.">启用 MCP 伴随服务。在支持 Streamable HTTP 的客户端填入自己服务器的 /mcp 地址，在 Authorization 请求头填入 Bearer 和分配的令牌。</p><a href="https://github.com/zhuzhe1983/retroOne/blob/main/docs/mcp.md" data-en="Connection guide ↗">查看连接示例 ↗</a></li>
+        <li><h3 data-en="Give the Agent its Skill">交给 Agent 一份 Skill</h3><p data-en="Put SKILL.md in the client’s skills directory. For Codex, use ~/.codex/skills/retroone-agent/SKILL.md. For MCP, ask it to check permissions with retroone_capabilities first.">把 SKILL.md 放入客户端的技能目录。Codex 可用 ~/.codex/skills/retroone-agent/SKILL.md。使用 MCP 时，先让 Agent 调用 retroone_capabilities 确认权限。</p><a href="skills/retroone-agent/SKILL.md" download="SKILL.md" data-en="Download SKILL.md ↓">下载 SKILL.md ↓</a></li>
+      </ol>
+      <div class="task"><div><h3 data-en="Your first playtest request">可以交给它的第一个任务</h3>
+      <p id="task-text" data-en="Use your dedicated player to try my homebrew. Work out the first goal from the screen. Tell me which hint you followed and what changed after your input. When you finish, close the session you started.">用你的专属玩家试玩我做的小游戏。只看画面，试着完成第一个目标。告诉我你看懂了哪条提示，按键之后发生了什么。完成后结束你启动的这局。</p></div><button type="button" id="copy-task" hidden data-en="Copy request">复制任务</button><span class="sr" id="copy-status" role="status"></span></div>
+    </div></section>
   </main>
-  <footer class="wrap"><b>RetroOne</b><a href="https://github.com/zhuzhe1983/retroOne" data-en="Source repository ↗">项目源码 ↗</a><a href="https://github.com/zhuzhe1983/retroOne/blob/main/docs/mcp.md" data-en="MCP reference ↗">MCP 工具参考 ↗</a></footer>
+  <footer class="wrap"><b>RetroOne</b><a href="https://github.com/zhuzhe1983/retroOne" data-en="Source ↗">项目源码 ↗</a><a href="skills/retroone-agent/SKILL.md">Agent Skill ↗</a></footer>
 </body>
 </html>

@@ -1,26 +1,28 @@
 # RetroOne · 私人游戏馆
 
-**把多年收藏放进一个网页。家人拿手柄玩，Agent 也能看着游戏画面玩。**
+**RetroOne 是一套给人和 Agent 一起玩的自托管复古游戏系统。** 把自己收藏的老游戏或刚做好的作品放进家里的游戏库。你可以拿起手柄接着玩，也可以请 Agent 当试玩员，看看它能否读懂提示、完成第一关。各个玩家拥有自己的档案和存档。
 
-RetroOne 是面向家庭局域网的怀旧游戏库。它读取你自己的 ROM 目录，将平台分类、搜索、收藏、玩家档案和游戏启动放在同一个入口里：小型游戏可以在浏览器模拟，大型游戏由家中的服务器运行，再把画面与声音传到浏览器。
+## 看 Agent 玩一局《月面信使》
 
-界面采用主机式导航，打开即支持键盘和手柄。底层复用 EmulatorJS、RetroArch、Selkies 等开源项目；运行环境封装为 Docker 镜像，由多个家庭成员实例复用。
+这款原创 GBA 小游戏只有一个目标：让月球上的天线发出信号。实录从 RetroOne 的玩家选择和游戏库开始。Agent 在浏览器模拟器里读到标题提示，开车收集电池，再到天线旁按 A。画面出现 **SIGNAL DELIVERED**，任务完成。
 
-## 让 Agent 玩一局
+[![观看《月面信使》试玩实录](docs/screenshots/moon-relay-title.png)](https://zhuzhe1983.github.io/retroOne/?lang=zh#demo)
 
-给 Agent 一个专属玩家档案。它可以搜索你自己的游戏库，启动一款已就绪的云端游戏，看截图、短按手柄，再用新截图确认发生了什么。开启家庭观战后，你也可以在浏览器里看它玩。
+[▶ 看实录（中文解说，可切换英文字幕）](https://zhuzhe1983.github.io/retroOne/?lang=zh#demo) · [自制游戏源码](examples/moon-relay/README.md)
 
-> 可以交给 Agent 的第一个任务：“用你的专属玩家找一款可云端启动的 NES 游戏。看清标题画面后短按 Start，用下一张截图告诉我有什么变化，最后结束你启动的这局。”
+### 三步让 Agent 玩自己的游戏
 
-**Skill** 提供选档案、看图、操作和收尾的步骤。**MCP** 连接到你的 RetroOne 服务，按凭证授予观战或游玩权限。先体验公开页面里的离线示例，再接入自己的游戏馆。
+想复现片中的玩法，可以让具备浏览器操作能力的 Agent 使用本机模拟器。云端试玩和只读观战需要在第二步连接 MCP。
 
-[体验 Agent 玩法](https://zhuzhe1983.github.io/retroOne/?lang=zh) · [读取 Agent Skill](docs/skills/retroone-agent/SKILL.md) · [配置 MCP](docs/mcp.md#连接-agent)
+1. **准备游戏库。** 导入自己的游戏，确认对应模拟器可以启动，再给 Agent 分配专属玩家。[首次部署](docs/operations.md#首次部署)
+2. **云端游玩时连接 MCP。** 启用伴随服务，在支持 Streamable HTTP 的客户端配置自己服务器的 `/mcp` 地址和授权令牌。[MCP 配置](docs/mcp.md)
+3. **装好 Skill，给它一个目标。** 使用 MCP 时先让 Agent 调用 `retroone_capabilities` 确认权限。可以让它试玩你做的第一关，告诉你哪条提示帮它找到了目标。[RetroOne Agent Skill](docs/skills/retroone-agent/SKILL.md)
 
 ## English overview
 
-An Agent can play from the same library using its own player profile. The Skill guides it through a session. The optional MCP service lets it inspect a screenshot, send a short controller input, and check the next image. A watch-only Agent can observe an authorized cloud session. [Try the offline walkthrough](https://zhuzhe1983.github.io/retroOne/?lang=en) · [Agent Skill](docs/skills/retroone-agent/SKILL.md) · [MCP setup](docs/mcp.md)
+**RetroOne is an agent-friendly, self-hosted retro gaming system.** Bring games from your own collection or a compatible homebrew you just built. Play with a controller, or invite an Agent to playtest a level and report what it learned from the screen. Watch an Agent select *Moon Relay* in RetroOne, collect an energy cell, and transmit a signal in the local GBA browser emulator. For cloud play, prepare a dedicated player, configure MCP, and install the Skill. [Watch the recording](https://zhuzhe1983.github.io/retroOne/?lang=en#demo) · [Three-step setup](https://zhuzhe1983.github.io/retroOne/?lang=en#connect)
 
-RetroOne is a self-hosted retro gaming hub for families on a home network. Browse your own ROM collection through a console-style web interface with search, favorites, and keyboard or gamepad controls. Supported lightweight games run locally in the browser; other games run on the server and stream to your browser when the required emulator is configured. Each family member has a separate profile, saves, and display preferences, with online activity visible from the home screen.
+Browse your family’s ROM collection through a console-style web interface with search, favorites, and keyboard or gamepad controls. Supported lightweight games run locally in the browser; other games run on the server and stream to your browser when the required emulator is configured. Each family member has a separate profile, saves, and display preferences, with online activity visible from the home screen.
 
 Built on EmulatorJS, RetroArch, and Selkies, RetroOne uses Docker for deployment. Bring your own games and any required BIOS, firmware, or keys—none are included. The public image provides the application and streaming foundation; additional emulator runtimes must be prepared locally as described in the [build and release guide](docs/releasing.md).
 

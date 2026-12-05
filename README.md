@@ -1,34 +1,41 @@
-# RetroOne · 私人游戏馆
+# RetroOne
 
-**RetroOne 是一套给人和 Agent 一起玩的自托管复古游戏系统。** 把自己收藏的老游戏或刚做好的作品放进家里的游戏库。你可以拿起手柄接着玩，也可以请 Agent 当试玩员，看看它能否读懂提示、完成第一关。各个玩家拥有自己的档案和存档。
+RetroOne is an agent-friendly, self-hosted retro gaming system. Bring a game you grew up with or a homebrew you just made. Pick up a controller yourself, or give an AI agent a goal and watch it play.
 
-## 看 Agent 玩一局《月面信使》
+**[▶ Watch an agent play on GitHub Pages](https://zhuzhe1983.github.io/retroOne/?lang=en)** · [简体中文 ↓](#简体中文)
 
-这款原创 GBA 小游戏只有一个目标：让月球上的天线发出信号。实录从 RetroOne 的玩家选择和游戏库开始。Agent 在浏览器模拟器里读到标题提示，开车收集电池，再到天线旁按 A。画面出现 **SIGNAL DELIVERED**，任务完成。
+Watch an agent play *Moon Relay*, an original Game Boy Advance game, in RetroOne’s browser emulator. In 38 seconds it selects the game, picks up an energy cell and presses A at the antenna to transmit. The recording has Mandarin narration and English captions.
 
-[![观看《月面信使》试玩实录](docs/screenshots/moon-relay-title.png)](https://zhuzhe1983.github.io/retroOne/?lang=zh#demo)
+[![Watch the Moon Relay playthrough on GitHub Pages](docs/screenshots/moon-relay-title.png)](https://zhuzhe1983.github.io/retroOne/?lang=en#demo)
 
-[▶ 看实录（中文解说，可切换英文字幕）](https://zhuzhe1983.github.io/retroOne/?lang=zh#demo) · [自制游戏源码](examples/moon-relay/README.md)
+## Let an agent play your games
 
-### 三步让 Agent 玩自己的游戏
+1. **Prepare a player and a game.** Import a game from your collection, check that it launches, and give the agent its own player profile. To follow the recording, use a browser-capable agent with the local emulator. [Build Moon Relay from source](examples/moon-relay/README.md)
+2. **Connect MCP for cloud play.** Enable the optional companion service on your server. Configure its `/mcp` endpoint and the assigned Bearer token in a client that supports Streamable HTTP. [Three-step setup on GitHub Pages](https://zhuzhe1983.github.io/retroOne/?lang=en#connect)
+3. **Give the agent the Skill and a goal.** With MCP connected, have the agent call `retroone_capabilities` to check its permissions. Try “Play the first level of my homebrew. Tell me which hint you followed and what changed after your input.” The guide covers solo play, separate controller slots for supported local multiplayer games, and independent score challenges. [RetroOne Agent Skill](docs/skills/retroone-agent/SKILL.md) · [Agent play guide](docs/mcp.md)
 
-想复现片中的玩法，可以让具备浏览器操作能力的 Agent 使用本机模拟器。云端试玩和只读观战需要在第二步连接 MCP。
+## Run RetroOne at home
 
-1. **准备游戏库。** 导入自己的游戏，确认对应模拟器可以启动，再给 Agent 分配专属玩家。[首次部署](docs/operations.md#首次部署)
-2. **云端游玩时连接 MCP。** 启用伴随服务，在支持 Streamable HTTP 的客户端配置自己服务器的 `/mcp` 地址和授权令牌。[MCP 配置](docs/mcp.md)
-3. **装好 Skill，给它一个目标。** 使用 MCP 时先让 Agent 调用 `retroone_capabilities` 确认权限。可以让它试玩你做的第一关，告诉你哪条提示帮它找到了目标。[RetroOne Agent Skill](docs/skills/retroone-agent/SKILL.md)
+The cloud setup uses x86-64 Linux, Docker Engine with Compose, and an Intel GPU exposed at `/dev/dri/renderD128`. RetroOne is built on EmulatorJS, RetroArch and Selkies. Supply your own games and any BIOS, firmware or keys they require.
+
+```sh
+git clone https://github.com/zhuzhe1983/retroOne.git
+cd retroOne
+```
+
+Prepare the data directories and repository-root `.env` for your host. Set `RETROONE_ROM_PATH` to the directory containing `library/` and `firmware/`. RetroOne mounts this collection read-only. [First deployment](docs/operations.md#首次部署)
+
+```sh
+docker build -f Dockerfile.public -t retroone:local .
+docker compose up -d --no-build
+docker compose ps
+```
+
+Open `https://<your-server>:8781/` on your home network, choose a player, and scan your games under **Manage library**. For example, place a GBA game in `library/gba/`. The public image provides the library and streaming foundation. Games that need additional emulator runtimes require a locally prepared build. [Build and release guide](docs/releasing.md)
 
 ## English overview
 
-**RetroOne is an agent-friendly, self-hosted retro gaming system.** Bring games from your own collection or a compatible homebrew you just built. Play with a controller, or invite an Agent to playtest a level and report what it learned from the screen. Watch an Agent select *Moon Relay* in RetroOne, collect an energy cell, and transmit a signal in the local GBA browser emulator. For cloud play, prepare a dedicated player, configure MCP, and install the Skill. [Watch the recording](https://zhuzhe1983.github.io/retroOne/?lang=en#demo) · [Three-step setup](https://zhuzhe1983.github.io/retroOne/?lang=en#connect)
-
 Browse your family’s ROM collection through a console-style web interface with search, favorites, and keyboard or gamepad controls. Supported lightweight games run locally in the browser; other games run on the server and stream to your browser when the required emulator is configured. Each family member has a separate profile, saves, and display preferences, with online activity visible from the home screen.
-
-Built on EmulatorJS, RetroArch, and Selkies, RetroOne uses Docker for deployment. Bring your own games and any required BIOS, firmware, or keys—none are included. The public image provides the application and streaming foundation; additional emulator runtimes must be prepared locally as described in the [build and release guide](docs/releasing.md).
-
-Library management keeps metadata, ROM-linked launch configurations, and personal saves separate. Resumable content audits identify exact cartridge duplicates while preserving variants and original save identities; audit results distinguish file checks from actual emulator observations.
-
-Restarts reuse an existing library index; only an empty index is scanned automatically. After adding or moving games, run a scan from **Manage library**. Background scans keep enriched details and manual edits visible while updating file and launch information. Administrators can set `RETROONE_SCAN_ON_STARTUP=1` to force a startup scan, `0` to disable it, or leave the default `auto` behavior.
 
 The interface supports **English**, **简体中文**, and **Browser default**. Open your own avatar → Player settings, or use the language selector on the player selection screen. Each player’s preference is saved on the server; switching languages keeps the current game running. Game titles, descriptions, and save identities retain their original values.
 
@@ -36,9 +43,58 @@ Use **All platforms** to search for a console, pin favorites, and change their o
 
 Open a game card for a dedicated detail page with available facts, screenshots, source links, and launch controls. Use **Page Up / Page Down**, **[ / ]**, or the controller’s shoulder buttons to browse the previous or next game in the current filtered list; **Esc** returns to the library. Metadata coverage varies: unknown dates, missing artwork, and unverified compatibility stay explicit. Personal counts track new launches from this upgrade onward; resuming an existing cloud session does not increment them. See [metadata enrichment](docs/metadata-enrichment.md) for source matching and limitations.
 
+### Library management
+
+Library management keeps metadata, ROM-linked launch configurations, and personal saves separate. Resumable content audits identify exact cartridge duplicates while preserving variants and original save identities; audit results distinguish file checks from actual emulator observations.
+
+Restarts reuse an existing library index; only an empty index is scanned automatically. After adding or moving games, run a scan from **Manage library**. Background scans keep enriched details and manual edits visible while updating file and launch information. Administrators can set `RETROONE_SCAN_ON_STARTUP=1` to force a startup scan, `0` to disable it, or leave the default `auto` behavior.
+
+### Mobile play and saves
+
 On phones, touch controls adapt to the game platform, with landscape side controls and a portrait layout below the picture. The play menu offers fullscreen, aspect-preserving or horizontal-stretch presentation, and button size/opacity settings. Install the PWA from a supported HTTPS browser for a standalone window. Games still require a connection; the offline page does not cache ROMs or saves. See [mobile play](docs/mobile-play.md) for setup and limitations.
 
-**Experimental browser play:** eligible larger ROMs have one browser-play option. Downloads use the NAS HTTP source and, when available, WebTorrent browser peers. P2P sharing can be disabled in advanced settings on each device; missing P2P support or transport failures fall back to direct HTTP. The existing automatic 20 MiB rule is unchanged. The full ROM is downloaded before emulation starts. There is no default fixed download or experimental ROM size cap; administrators can optionally limit browser launches. A selected device directory provides persistent, piece-verified downloads and seeding while the website is open; installed cores, supported single-file formats, firmware and client memory still determine eligibility. PSP in-game saves now sync between browser and cloud play for the same player and game; other platforms remain separate. Use cloud mode for spectators. See [browser WASM experiments](docs/browser-wasm.md) for requirements and limitations.
+Each player can save a different display setting per device, such as 1080p on a tablet and 720p on a phone. Changes apply to newly started cloud sessions; resuming an existing session preserves its current resolution.
+
+**Experimental browser play.** Eligible larger ROMs have one browser-play option. Downloads use the NAS HTTP source and, when available, WebTorrent browser peers. P2P sharing can be disabled in advanced settings on each device; missing P2P support or transport failures fall back to direct HTTP. The existing automatic 20 MiB rule is unchanged. The full ROM is downloaded before emulation starts. There is no default fixed download or experimental ROM size cap; administrators can optionally limit browser launches. A selected device directory provides persistent, piece-verified downloads and seeding while the website is open; installed cores, supported single-file formats, firmware and client memory still determine eligibility. PSP in-game saves now sync between browser and cloud play for the same player and game; other platforms remain separate. Use cloud mode for spectators. See [browser WASM experiments](docs/browser-wasm.md) for requirements and limitations.
+
+### Android
+
+The native Android client browses your library, manages verified downloads and launches separately installed emulators. PSP supports manual cloud-save conflict resolution. Android 0.2.7 is now on `main`. On RK3588, testers launched and played one game each for PS1, DS, Dreamcast, Saturn and GameCube. Neither N64 sample passed with the current RetroArch core. Emulator installation or a successful file check alone does not imply game compatibility. [RK3588 test results](docs/android.md#027-rk3588-验收进度)
+
+### Multiplayer and spectating
+
+Two agents can run the same challenge on separate profiles. For local multiplayer on one cloud instance, assign each agent a distinct controller slot and check that the game responds to each player. Family members can use **Watch** on an active cloud session when the administrator enables spectating. [Solo and multiplayer guide](docs/mcp.md) · [Multiplayer validation](NETWORK_REVIEW.md)
+
+### Documentation
+
+- [Deployment, backup and upgrades](docs/operations.md)
+- [Library management](docs/library-management.md)
+- [Runtime builds and releases](docs/releasing.md)
+- [Architecture and API](ARCHITECTURE.md)
+
+---
+
+## 简体中文
+
+**RetroOne 是一套给人和 Agent 一起玩的自托管复古游戏系统。** 把自己收藏的老游戏或刚做好的作品放进家里的游戏库。你可以拿起手柄接着玩，也可以请 Agent 当试玩员，看看它能否读懂提示、完成第一关。各个玩家拥有自己的档案和存档。
+
+**[▶ 前往 GitHub Pages 看项目介绍和试玩](https://zhuzhe1983.github.io/retroOne/?lang=zh)**
+
+### 看 Agent 玩一局《月面信使》
+
+这款原创 GBA 小游戏只有一个目标：让月球上的天线发出信号。实录从 RetroOne 的玩家选择和游戏库开始。Agent 在浏览器模拟器里读到标题提示，开车收集电池，再到天线旁按 A。画面出现 **SIGNAL DELIVERED**，任务完成。
+
+[![观看《月面信使》试玩实录](docs/screenshots/moon-relay-title.png)](https://zhuzhe1983.github.io/retroOne/?lang=zh#demo)
+
+[▶ 看实录（中文解说，可切换英文字幕）](https://zhuzhe1983.github.io/retroOne/?lang=zh#demo) · [自制游戏源码](examples/moon-relay/README.md)
+
+#### 三步让 Agent 玩自己的游戏
+
+想复现片中的玩法，可以让具备浏览器操作能力的 Agent 使用本机模拟器。云端试玩和只读观战需要在第二步连接 MCP。
+
+1. **准备游戏库。** 导入自己的游戏，确认对应模拟器可以启动，再给 Agent 分配专属玩家。[首次部署](docs/operations.md#首次部署)
+2. **云端游玩时连接 MCP。** 启用伴随服务，在支持 Streamable HTTP 的客户端配置自己服务器的 `/mcp` 地址和授权令牌。[MCP 配置](docs/mcp.md)
+3. **装好 Skill，给它一个目标。** 使用 MCP 时先让 Agent 调用 `retroone_capabilities` 确认权限。可以让它试玩你做的第一关，告诉你哪条提示帮它找到了目标。[RetroOne Agent Skill](docs/skills/retroone-agent/SKILL.md)
 
 下面三张截图来自实际家庭游戏库，展示已有的最近游玩、单个平台和个人收藏。游戏标题、封面、排序与数量取自真实目录；成员昵称仅在截图页面中作匿名化处理，没有修改服务器资料。
 
@@ -56,7 +112,7 @@ On phones, touch controls adapt to the game platform, with landscape side contro
 
 > 这些截图展示游戏库浏览，不代表其中每款游戏均通过运行或性能验证。后文的成员、邀请和画面设置截图使用虚构演示资料，并标为“示例”。封面仅随界面截图展示；仓库及公开镜像不提供 ROM、BIOS、固件或密钥，也不会替用户下载游戏。
 
-## 可以用它做什么
+### 可以用它做什么
 
 - **更容易找到想玩的游戏**：置顶常用平台，搜索全部平台；按公开热度、名称、发行日期、加入时间或自己的游玩记录排序。每位玩家各自保存偏好。
 - **打开完整游戏详情**：查看已有的介绍、官方截图、发行信息和资料来源，快速切换前后游戏；没有可靠资料时明确保留空缺。
@@ -73,7 +129,7 @@ On phones, touch controls adapt to the game platform, with landscape side contro
 - **保留原收藏**：游戏库只读挂载，运行时需要的解压副本和存档写到独立数据目录。
 - **管理与核验收藏**：后台扫描、生成每游戏启动配置、分批检查内容指纹和重复副本；保留衍生版本及原存档入口。详见 [游戏库管理](docs/library-management.md)。
 
-## 游戏在哪里运行
+### 游戏在哪里运行
 
 | 运行方式 | 选择条件 | 客户端做什么 |
 | --- | --- | --- |
@@ -86,7 +142,7 @@ On phones, touch controls adapt to the game platform, with landscape side contro
 
 实验性浏览器模式默认**不设固定文件大小上限**，管理员可配置限额。文件能下载不等于设备能运行；加载完整 ROM、模拟器内存和图形资源可能需要 ROM 体积数倍的内存。完整浏览器运行包使用 EmulatorJS **4.3.0-pre 预发布版**，包含实验性 Azahar / 3DS 核心；Switch、PS2 等没有接入合适浏览器内核的平台继续使用云游戏。具体支持范围、存档和网络条件见 [使用说明](docs/browser-wasm.md)。
 
-## 开始部署
+### 开始部署
 
 目前云端运行路径面向 **x86-64 Linux、Docker Compose 和 Intel 核显**，需要可用的 `/dev/dri/renderD128`。建议先用少量自己的游戏验证运行、输入和存档，再导入完整收藏。
 
@@ -116,9 +172,9 @@ docker compose ps
 
 服务按可信家庭网络设计。玩家档案没有密码或 PIN，用于分开进度，不构成公网访问控制。
 
-## 导入自己的 ROM
+### 导入自己的 ROM
 
-### 1. 按目录放好文件
+#### 1. 按目录放好文件
 
 将 `RETROONE_ROM_PATH` 指向包含 `library/` 的根目录，例如 `/srv/rom/one`。容器会把它**只读挂载到 `/roms`**。
 
@@ -162,7 +218,7 @@ DOS / Windows 的 ZIP 可按上例直接导入。未压缩的电脑游戏需要�
 | 街机 | `fbneo` / `mame` | 与核心版本匹配的 ROM 集及其依赖 |
 | Nintendo Switch | `switch` | `.nsp`、`.xci`、`.nro`；全部云端运行，需本地完整镜像与自己的固件、密钥 |
 
-### 2. 保留关联文件与所需固件
+#### 2. 保留关联文件与所需固件
 
 - 小型单卡带 ZIP 可以保留压缩形式，服务会检查解压后的体积。7z 是否可直接运行还取决于内容、核心与解压工具。
 - `.cue` 配套的 `.bin`、`.gdi` 的轨道文件，以及 `.m3u` 引用的多碟文件要一起保留，文件名与相对路径需一致。
@@ -171,7 +227,7 @@ DOS / Windows 的 ZIP 可按上例直接导入。未压缩的电脑游戏需要�
 - 需要固件的平台，将自己的文件放入 `one/firmware/`；例如 PS2 BIOS 使用 `one/firmware/pcsx2/`。具体名称和布局取决于模拟器，详见 [维护指南](docs/operations.md#固件与运行组件)。项目不提供这些文件或下载入口。
 - Switch 使用 `one/firmware/switch/prod.keys` 和 `firmware.zip`（或 `registered/` 内的 NCA）；详见 [Switch 接入指南](docs/switch-runtime.md#准备自己的游戏与依赖)。NSZ / XCZ 要先转换，更新与 DLC 不能当作游戏本体启动。
 
-### 3. 更新游戏库并检查状态
+#### 3. 更新游戏库并检查状态
 
 进入网页、选择玩家，打开 **“管理游戏库”** 并扫描目录。扫描在后台进行，完成后列表自动更新；大目录需要更多时间。管理入口也可分批核验内容、查看进度并继续未完成的指纹任务。也可以调用当前玩家的 `POST /p/playerN/api/scan`。
 
@@ -181,7 +237,7 @@ DOS / Windows 的 ZIP 可按上例直接导入。未压缩的电脑游戏需要�
 
 已有 Pegasus 收藏可以保留 `metadata.pegasus.txt` 和媒体目录。自己的封面可按 `media/<ROM文件名去掉扩展名>/boxFront.png` 放在收藏目录内（平台直放时使用该平台目录），或在元数据中明确引用；没有图片时仍能正常浏览。独立封面缓存不应随项目代码或公开镜像发布；文档中经确认的界面截图单独记录来源。
 
-## 和家人一起使用
+### 和家人一起使用
 
 每次打开网页，先选自己的玩家档案。首次使用填写昵称并选头像；也可以点“＋”添加成员。新增成员准备好独立实例后才允许进入，失败时可重试。默认提供两个档案，成员数量上限可以配置，实际并发能力由主机资源决定。
 
@@ -200,7 +256,7 @@ DOS / Windows 的 ZIP 可按上例直接导入。未压缩的电脑游戏需要�
 
 每个玩家最多保留一个云端会话。**关闭播放窗口或网页会保留云游戏；结束游戏需要再次确认。** 如果当前已有游戏运行，切换前会提示游戏名称与未保存风险。选择另一个家庭成员不会替对方结束游戏。
 
-### 平台、排序与游戏详情
+#### 平台、排序与游戏详情
 
 点平台栏的 **全部平台**，可以搜索主机名称、点图钉置顶常玩的平台，再用 ↑ / ↓ 调整置顶顺序。首页优先显示置顶与最近玩过的平台；平台按钮用不同的主机轮廓和名称帮助辨认。置顶与排序跟随当前玩家，在其他设备登录同一玩家也会沿用。
 
@@ -210,7 +266,7 @@ DOS / Windows 的 ZIP 可按上例直接导入。未压缩的电脑游戏需要�
 
 旧库没有记录的加入时间不会补造；游玩次数从启用新计数后开始累计，继续已有云游戏会话不会再加一次。官方资料中的地区、语言和人数描述的是原版商品，不能证明某个 ROM 的汉化情况或模拟器联机能力。资料来源、补全方法与边界见 [游戏资料补全说明](docs/metadata-enrichment.md)。
 
-### 键盘与手柄
+#### 键盘与手柄
 
 | 操作 | 键盘 | Xbox / PlayStation 手柄 |
 | --- | --- | --- |
@@ -223,7 +279,7 @@ DOS / Windows 的 ZIP 可按上例直接导入。未压缩的电脑游戏需要�
 
 连接手柄后按任意键唤醒浏览器检测。进入游戏后使用对应模拟器的映射：浏览器游戏默认 WASD 移动、J/K/U/I 动作、Q/E 肩键、Enter 开始、Shift 选择，可在模拟器中调整；云端按具体系统映射。
 
-### 手机游玩与 PWA
+#### 手机游玩与 PWA
 
 手机进入游戏后自动显示触控手柄，默认使用独立控制区：横屏时按键靠两侧，竖屏时按键位于画面下方。**SELECT 在左侧，START 在右侧**，支持按住和组合操作。游玩时收起顶部工具栏和串流工具入口。点角落的 **☰** 打开菜单，可返回游戏库、全屏、调整按键大小与透明度、选择布局，或使用部分平台的 L3/R3；结束游戏仍需确认。需要键盘或存档工具时，选择 **模拟器工具**，用完点 **返回游戏**。触控和画面比例设置保存在这台设备的当前玩家名下，不改变服务器串流分辨率。
 
@@ -235,7 +291,7 @@ DOS / Windows 的 ZIP 可按上例直接导入。未压缩的电脑游戏需要�
 
 详细操作、触控布局和兼容边界见 [手机游玩说明](docs/mobile-play.md)。
 
-### 保存与恢复进度
+#### 保存与恢复进度
 
 **PSP 游戏内存档**：同一玩家、同一游戏在浏览器启动前读取云端最新进度，正常保存后自动回传；退出会等待同步，冲突时停止自动覆盖。先结束原云会话，再用浏览器接着玩。详见 [云存档说明](docs/cloud-saves.md)。
 
@@ -243,19 +299,17 @@ DOS / Windows 的 ZIP 可按上例直接导入。未压缩的电脑游戏需要�
 
 **云端游戏**：游戏内存档和模拟器状态保存在该玩家的服务器数据目录。结束前先在游戏内保存；关闭网页本身不等于保存。镜像更新不会代替备份，迁移时应保留完整的 `data/` 和 `profiles/`，因为部分 PC 游戏把存档写在工作副本中。路径与备份方法见 [维护指南](docs/operations.md#存档与备份)。
 
-### 每位玩家、每台设备的画面设置
+#### 每位玩家、每台设备的画面设置
 
 从 **顶栏本人状态 → 用户设置 → 画面设置** 选择 720p 或 1080p。同一玩家在平板上保存 1080p，在手机上保存 720p，各自的选择不会覆盖另一台设备。偏好保存在服务器，对该玩家从这台设备启动的云端游戏通用；下次新启动时应用，保存设置不会中断或改变当前游戏。**继续已有会话会保留它原来的分辨率。**
 
 首次使用沿用原有玩家默认值；点击“保存到这台设备”后独立保存，也可以“恢复玩家默认值”。设备用当前浏览器随机生成并保存的标识识别，不采集硬件指纹。同一设备的不同浏览器、不同访问域名以及清除网站数据后的浏览器，会被视为不同设备。界面语言仍跟随玩家，可跨设备使用。
 
-Display preferences are saved separately for each player and browser/device: use 1080p on a tablet and 720p on a phone. Changes apply to newly started cloud sessions; resuming an existing session preserves its current resolution.
-
 ![旧版画面设置示例：已保存的1080p与当前720p会话分别显示；新版增加设备独立设置](docs/screenshots/display-settings.png)
 
 这是串流桌面与视频输出尺寸，**不是 AI 超分，也不是各模拟器内部渲染倍率**。界面区分已保存的偏好和当前会话实际尺寸；无法读取实际尺寸时会明确提示。浏览器运行的游戏继续使用模拟器自己的画面设置。
 
-### 联机：区分同机多人和独立主机联网
+#### 联机：区分同机多人和独立主机联网
 
 **SameConsole（同机多人）**是一个游戏实例连接多个手柄，通常共享画面。**Network（原生联网）**是两套独立实例通过游戏原有网络协议连接，每位玩家有自己的画面和进度。普通 Netplay、两个成员同时开游戏，都不能自动等同于后一种。
 
@@ -270,7 +324,7 @@ Display preferences are saved separately for each player and browser/device: use
 
 </details>
 
-## 当前边界
+### 当前边界
 
 - **3DS**：实验支持，已有实际关卡运行记录，也发现原生保存后重启核心崩溃的问题，尚不能承诺进度恢复稳定。
 - **Switch**：已接入 Eden 0.2.1，全部使用云端运行。空界面启动及正常退出已验证；实际游戏的输入、存档恢复、兼容性和帧率仍待具备密钥与匹配固件后验证。公开镜像不含 Eden。默认掌机模式、1 倍内部分辨率；尚未开放 Switch 原生联网。
@@ -278,7 +332,7 @@ Display preferences are saved separately for each player and browser/device: use
 - **NVIDIA**：只有后端适配接口，显卡透传、采集与 NVENC 链路尚未实现，当前不能仅改一个环境变量就迁移成功。
 - **帧率与并发**：60 FPS 是串流目标，不是全平台性能保证。成员数量上限不等于能同时运行同样数量的重型游戏。卡顿、声音异常与温度排查见 [性能说明](docs/performance.md)。
 
-## Android 本机版本
+### Android 本机版本
 
 原生 Android 客户端已放在 [`android/`](android/README.md)：提供 Apps / Games 双视图、可选默认桌面、玩家切换、收藏、最近游玩、全库排序和“已下载”筛选。支持后台下载与校验、暂停续传、本机文件管理及存档备份。PSP 可在退出模拟器后手动双向同步；进度不同时选择本机或云端版本，替换前保留备份。Android 自动同步与模拟器玩家存档隔离尚未开放。
 
@@ -288,11 +342,9 @@ RK3588 真机已从正式入口验证 9 个卡带平台的样本，以及 NeoGeo
 
 **Android 0.2.7 已合入主分支。** 在 RK3588 上，PS1、NDS、Dreamcast、Saturn 和 Dolphin / GameCube 的样本均已通过正式入口启动，并验证了短时游玩和输入。N64 的当前 RetroArch 核心未通过样本验证。GameCube 从后台返回时可能先显示 Dolphin 列表，需按系统返回继续。独立 Mupen64Plus AE、Azahar、ARMSX2 的测试结果见同一份记录。[0.2.7 逐款验收记录](docs/android.md#027-rk3588-验收进度)
 
-The native Android client browses your library, manages verified downloads and launches separately installed emulators. PSP supports manual cloud-save conflict resolution. Android 0.2.7 is now on `main`. On RK3588, testers launched and played one game each for PS1, DS, Dreamcast, Saturn and GameCube. Neither N64 sample passed with the current RetroArch core. Emulator installation or a successful file check alone does not imply game compatibility. [RK3588 test results](docs/android.md#027-rk3588-验收进度)
+### 文档与开发
 
-## 文档与开发
-
-- [MCP 与只读观战：安装、连接和使用](docs/mcp.md) · [Agent Skill](docs/skills/retroone-agent/SKILL.md)
+- [智能体游玩指南：单人、多人和只读观战](docs/mcp.md) · [Agent Skill](docs/skills/retroone-agent/SKILL.md)
 - [AI Agent 设计记录与后续多人计划](docs/ai-agents.md)
 - [AI 直播选题与弹幕互动建议](docs/ai-live-games.md)
 - [部署、存档、升级与 ROM 整理](docs/operations.md)
@@ -303,7 +355,5 @@ The native Android client browses your library, manages verified downloads and l
 - [Switch 模拟器、依赖准备与验证边界](docs/switch-runtime.md)
 - [上游组件、版本与许可证记录](container/UPSTREAM.md)
 - [真实图库与示例截图的来源说明](docs/screenshots/README.md)
-
-Optional [MCP and read-only spectating](docs/mcp.md) are available: scoped Agent profiles, explicit cloud launches, screenshots, and bounded controller actions. The home screen has a separate Watch action for active cloud sessions. Connect the MCP service before using the [Agent Skill](docs/skills/retroone-agent/SKILL.md). Native Network MCP tools, browser-local sharing, and live-chat integration remain future work.
 
 本地开发可以在 macOS / Linux 启动目录 API 与网页；云端模拟和串流需要 Linux 容器环境。开发启动、检查命令见维护指南。游戏、固件、独立封面缓存、用户数据和本地验收录屏均应留在自己的存储中，不随代码提交或公开发布。文档仅收录截图清单中逐张确认的界面图片。
